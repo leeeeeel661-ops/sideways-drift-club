@@ -1,0 +1,8 @@
+.env*
+*.apk
+*.exe
+*.zip
+*.keystore
+*.jks
+__pycache__/
+site/jogo/*/5.0/

@@ -1,0 +1,88 @@
+[
+  {
+    "os": "android",
+    "version": "5.0",
+    "bytes": 76613150,
+    "sha256": "08020a3387a79fe09a0eba9123ac515aced0dc10212b24bf28e71eb0ebd6d73a",
+    "title": "Duas cidades e uma serra",
+    "notes": "Faça entregas, passe pelos radares e use os créditos para pintar o carro. Explore a Serra das Flores com as cerejeiras corrigidas. O Android usa texturas compactas. Em aparelhos como o LG K61, comece pelo modo Massinha.",
+    "parts": [
+      "6d325819a332c9dc629aeeb3bc0d3093c48ef8fd03e6d8af34d949a0ac4a84a7",
+      "8f772adbea2c2fc900876fa9ebbdaee7ca159d684f1fc19534f31d824f62cc53",
+      "a6513623a2d08375a884790f6dac0d9e7baf5a512579a8f0a54b42c6afe4b54b",
+      "702a56702a1ba0d19c7cccdfe62762497f47cd7bc55d9df47bb43618cb4d4135",
+      "f83b6add22a3b8a8eb94905d4c835a61fe1bafe13b38ef77212d6f83ae7a019e",
+      "59432cfa3257e4e055a5c16283e2b78e2a1eb70b8fdefdbb538337b6ec8642e2",
+      "b798a5c5cae699f41ec0dc93be8f598d9861094256da2445e3fb696932617666",
+      "5af08d700fe5af111298c09a793fd86ed9bf3ba9aa5e7b182bc7c6c5689f078e",
+      "bef5196e2bfe073832affd9c194c926d21a77afd914294f426d9b49a14d1b469",
+      "ba230fc1a4ba41941164653cc06cd068ce2e07c71d0d235c866c1a106f087429"
+    ]
+  },
+  {
+    "os": "windows",
+    "version": "5.0",
+    "bytes": 122518477,
+    "sha256": "e66c57f1a4492801c516ccbbcf3b2eed4d0a1dd3ee54eaf2444b0aa654806e9a",
+    "title": "Mundo aberto e Ultra",
+    "notes": "Dirija por Sakura Bay e Nova Paulista, escolha uma das sete missões e descubra 12 oficinas em cada cidade. A Serra das Flores ganhou novas copas de cerejeira. Para ver as fachadas 4K, extraia todo o ZIP e mantenha a pasta HD junto ao jogo. Reserve 1,4 GB.",
+    "parts": [
+      "a48e6170b7657c7272f039be539a751a17e8dd69f5903bb8e2ee5d9a864454ad",
+      "10f0d212c366965fec4af4c7a5188de4f06ee2d9bf47fd813d90c1d22dd02002",
+      "af04f8b18b8412147ab8c2760b144b9419d8b3633664944a5b8f07e66db8412e",
+      "02da615a67c6a1fbb609bae914d29194cfd9a5b3d1c08fe2d7283619a7f0fedd",
+      "f5af125cfb8b4cf55c80e9956a5a012d04818dcde10216830b9470064fd3e274",
+      "5ecd13267671de515214a0deee74e4530cbceeda9e2b7c7de31cc4f2a8fb2f21",
+      "82a2faf0af117611344885362d0502154a73f2e813bab53546473aefb8b3b632",
+      "d6ad445ae7db7140e9feed4059d963662374400facda4f7944c087484fd32bd3",
+      "29741594121f50cf2c846073a9858f12a9a7f86cc4a2b426a7a48a8663cbfbdd",
+      "fdd47b88cdf51dab70d928520a7000e6fd13083ff422c344967a87f026b5b660",
+      "86c23df009523f29c6d9a70db064e2f0d518b1a909abcdb9976a1c42611a45fd",
+      "98b9c24a959a8ef63bffdd2584b2e743620b9b8a0e2617638ec498728f70795b",
+      "c365d2d898ab11799e615e09bd2371ad84f4fbf3569274c5cd4f9eacb31aab3b",
+      "3efa7795ff875253e609ebfeb8197027519c0e4ef9662926bda4bac8d86911f4",
+      "d5c555be3fc90bda186bcf7e050a79c1eea55ded6d27f82a1a2a8c26d7afd0cf"
+    ]
+  },
+  {
+    "os": "windows",
+    "version": "4.1",
+    "bytes": 97680578,
+    "sha256": "23263d93355dd28b5a3f9b244abdd85db1eea01498dbbcda16b466ccf77fdd6f",
+    "title": "Central de música no cockpit",
+    "notes": "Pressione M na pista para buscar uma faixa no YouTube Music ou no YouTube. Fixe o player no canto ou ouça arquivos do seu computador. A reprodução online depende do serviço e da conta.",
+    "parts": [
+      "4f51f2f9a3af6f866013f47bd5eaddf8b7c4be516f4ad5ec5a06561c91761f37",
+      "59a4b7a9b0162f73b6022c6bc42657d50b4da4c4739d0f1ac7b3beddab2d886b",
+      "466260233f77ca0fa86bbe20947ac6bb53f60652b83cb2bae4cd2bfa673d8383",
+      "b25ef8df39cbf70d64d1cd0755b3fba2f79b8f3cb3c5f5955bcf015dced62632",
+      "f8d48042dfd4a23a3ee4479c49e144643bcc280131578b1c7a5aabd3643bea05",
+      "c8f1a00bfbc5262bcce1d0ed20ab979997130770f0aa5205571c66498b9ca247",
+      "60eaf7605a829e74d133a6210a28b58f54fb8c186c4c544ced6f005ad98544b8",
+      "c36c0ea3547aea226056239017c7961a10cef60897f48a31e98cd7437fd96d9c",
+      "2b767b63b449bcf2c69c4a18f95403cb95637aa8d16e202fbce6727d0d0773cb",
+      "017f4fd934c228db6fedeb6de397d24aeb04943f67c87d27bb27c4f178b6d4f0",
+      "01ee07b8a0ab03aed9d486d4c1e8b89c2f642b789273cd09f332868f8d816b27",
+      "15c5a0a151be5b1e132cc8ed430750ecd1045c5b954f03fc96724cfc04fc357a"
+    ]
+  },
+  {
+    "os": "android",
+    "version": "4.0",
+    "bytes": 73965917,
+    "sha256": "66afe26bf178a1083e15863458015165b5fd37b02f32facc43eedf2bdde624d6",
+    "title": "São Paulo e novas pistas",
+    "notes": "Explore as avenidas de São Paulo, treine no Pátio 04 e pilote em nove circuitos. O modo Massinha reduz os efeitos para celulares mais leves.",
+    "parts": [
+      "0f77f20dcf9460762ea7f7dad1b5ed46214ce4dbdf52284eb9bc355ecf160a66",
+      "03b8d62fc2a7892358ac51f0a794baefa140eee20d317942b0ed46f8f7452a40",
+      "85bd132053a5b83fc64e07061f2283e4462443c21871bac2638827fd13556885",
+      "60c2f5301d945805727bfc21663eb7a9d3eb8a12c2eb9622ca048e8e6a8e604e",
+      "e6ba69336ec5dc6866af90d5b309079a46dc9f06402593100de75fc50731396a",
+      "f64611afa975914809a64babea41e97430304ccbb7fe1a3b5feb4af8a0816111",
+      "211f208646800b0d1235a6a1949d2087a93acfc4406abd36fef19de3315097f4",
+      "cf4e4fffd4c6e747a38ba295b37ff727059a73fdc1f66d8c6879dd602f696fb8",
+      "e5babfaf15a8c05ec79b47a14e81bfa2d89eedd8e1b5f36ab242e9174d4c08ab"
+    ]
+  }
+]

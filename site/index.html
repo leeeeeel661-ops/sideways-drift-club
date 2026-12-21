@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0636ca"><title>Sideways Drift Club • Windows e Android</title>
+<meta name="description" content="Conheça os cinco esportivos, explore 14 mapas e baixe a versão mais recente do Sideways Drift Club para Windows ou Android.">
+<link rel="icon" href="media/icone.svg"><link rel="apple-touch-icon" href="media/icone.png">
+<link rel="preload" href="media/m2.webp" as="image"><link rel="stylesheet" href="style.css"><script defer src="site.js"></script>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5q0 1 1 1h16q1 0 1-1v-5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m7 5 12 7-12 7z"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 4l9-1.3V11H1zm10.4-1.5L23 .8V11H11.4zM1 12.4h9v8.3L1 19.4zm10.4 0H23v10.2l-11.6-1.7z"/></symbol>
+<symbol id="android" viewBox="0 0 24 24"><path d="m5 4 3 5m11-5-3 5" stroke-width="1.5"/><path d="M0 18A12 11 0 0 1 24 18Z M6.7 12a1.1 1.1 0 1 0 .01 0M17.3 12a1.1 1.1 0 1 0 .01 0" fill="currentColor" stroke="none" fill-rule="evenodd"/></symbol>
+</defs></svg>
+<header><div class="wrap top">
+<a href="#inicio" class="brand"><img width="190" height="32" src="media/cabecalho.svg" alt="Sideways"></a>
+<nav id="nav"><a href="#inicio" class="active">Início</a><a href="#garagem">Garagem</a><a href="#pistas">Pistas</a><a href="#novidades">Atualizações</a></nav>
+<div class="actions"><button type="button" class="sound" title="Ligar som" aria-label="Ligar som ambiente" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button><a class="btn mini" href="#baixar"><svg><use href="#down"/></svg>Baixar jogo</a><button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button></div>
+</div></header>
+<main>
+<section class="hero" id="inicio" aria-label="Sideways Drift Club">
+<div class="scenery" aria-hidden="true"><div class="sun"></div><div class="skyscrapers"></div><div class="floor"></div><div class="ground-glow"></div><div class="tint"></div><div class="grain"></div></div>
+<canvas id="embers" aria-hidden="true"></canvas>
+<div class="wrap stage">
+<div class="copy">
+<div class="kicker"><i></i> Jogo de drift <span></span> Solo e online</div>
+<h1><img width="734" height="152" src="media/sideways.svg" alt="Sideways Drift Club"></h1>
+<p>Explore duas novas cidades, complete missões e personalize seu carro nas oficinas. Pilote sozinho ou em salas de até 4 pilotos.</p>
+<div class="heroBtns"><a href="#baixar" class="btn"><svg><use href="#down"/></svg>Baixar grátis</a><button id="watch" class="btn ghost"><svg><use href="#play"/></svg>Ver trailer</button></div>
+<div class="devices"><a href="#windows"><svg><use href="#win"/></svg>Windows</a><span></span><a href="#android-app"><svg><use href="#android"/></svg>Android</a></div>
+</div>
+<div class="model" aria-live="off"><svg aria-hidden="true" class="trail" viewBox="0 0 850 390"><path d="M86 304 C-75 250 222 121 480 78 S887 16 774 89 Q713 126 747 72" pathLength="1"/><path d="M100 354 C244 369 508 315 737 239 Q849 198 796 187" pathLength="1"/></svg><div class="floatSpec" aria-hidden="true"><svg viewBox="0 0 48 40"><path d="M5 34a21 21 0 1 1 38 0M7 14l4 3M24 4v5m17 5-4 3M4 26h6m28 0h6"/><path d="M22 23l11-9-6 13a3.2 3.2 0 1 1-5-4Z" fill="currentColor"/></svg><strong id="torque">560 cv</strong></div><div class="shadow"></div><div class="vehicle"><img id="mainCar" src="media/m2.webp" alt="BMW M2 ZACOE roxa" draggable="false"></div></div>
+<div class="lower"><a class="scroll" href="#garagem"><i></i>Explorar</a>
+<div class="carCtl"><div class="carName" aria-live="polite"><strong id="carTitle">BMW M2</strong><small id="carTrim">ZACOE Widebody</small></div><button class="circle prev" aria-label="Carro anterior" id="carPrev"><svg><use href="#next"/></svg></button><div id="dots" aria-label="Escolher carro"></div><button class="circle" aria-label="Próximo carro" id="carNext"><svg><use href="#next"/></svg></button></div>
+</div></div>
+</section>
+<section id="baixar" class="block downloads"><div class="wrap enter">
+<div class="heading"><div><div class="kicker"><i></i>Downloads</div><h2>Escolha sua plataforma</h2></div><a class="under" href="#novidades">O que mudou?</a></div>
+<div id="downloads"><p>Consultando as versões disponíveis…</p></div>
+<p id="status" aria-live="polite"></p>
+</div></section>
+<section id="garagem" class="block"><div class="wrap enter">
+<div class="kicker"><i></i>5 esportivos</div><h2>Garagem</h2>
+<div id="garage" class="garage"></div>
+<div class="specs" aria-live="polite"><div><h3 id="modelLabel"></h3><p id="bodyName"></p></div><div><small>Motor</small><strong id="engine"></strong></div><div><small>Potência</small><strong id="power"></strong></div><div><small>Corte de giro</small><strong id="rpm"></strong></div><a class="under" href="#inicio">Ver em destaque</a></div>
+</div></section>
+<section id="pistas" class="block"><div class="wrap enter">
+<div class="heading"><div><div class="kicker"><i></i>10 circuitos e 4 áreas livres</div><h2>Conheça as pistas</h2></div>
+<div class="mapBtns"><span id="count"></span><button id="mapPrev" class="circle prev" aria-label="Pista anterior"><svg><use href="#next"/></svg></button><button id="mapNext" class="circle" aria-label="Próxima pista"><svg><use href="#next"/></svg></button></div></div>
+<div class="scene"><img src="media/pista10.jpg" id="mapPic" width="888" height="500" loading="lazy" alt="São Paulo no Sideways"><div class="mapInfo" aria-live="polite"><small id="kind"></small><h3 id="place"></h3><p id="description"></p></div></div>
+<div id="mapList" aria-label="Escolher pista"></div></div></section>
+<section id="novidades" class="block"><div class="wrap enter">
+<div class="kicker"><i></i>Histórico de versões</div><h2>Atualizações</h2>
+<div id="updates"></div></div></section>
+</main>
+<footer class="wrap"><a href="#inicio" class="brand"><img width="190" height="32" src="media/cabecalho.svg" alt="Sideways"></a><span>Projeto independente de uso não comercial.</span><a href="media/creditos.txt" target="_blank" rel="noopener">Créditos e licenças</a><button id="motion" aria-pressed="false">Reduzir movimento</button></footer>
+<dialog id="cinema" aria-label="Trailer do Sideways Drift Club"><div><strong>Pátio 04 • Sideways Drift Club</strong><button id="close" aria-label="Fechar trailer">×</button></div><video controls playsinline preload="none" src="media/trailer.mp4"></video></dialog>
+</body></html>
