@@ -1,6 +1,55 @@
 [
   {
     "os": "android",
+    "version": "5.1",
+    "bytes": 82925539,
+    "sha256": "d2a9975395843a88584aeb81b2dcd0e31ea6dc7f3297d504749e2b6073b3a4d8",
+    "title": "Mapa por toque e rádio da garagem",
+    "notes": "Toque no minimapa para procurar lojas e oficinas. A rádio da garagem funciona offline. Instale o APK sobre a versão 5.0. No LG K61, comece com o modo Massinha.",
+    "parts": [
+      "d26fd0d8aff371763154d2e1ea3b78304c8ba25236b2a38bd44f77878026436e",
+      "d3df7a3977b96a64359b3d09433b652c13a1ba307e860bf01b733caf706884df",
+      "ebef30ce912c86280c68ff7ede54bc7691a8824e8c24bb908f25c1b27843333f",
+      "7e222e215438e3ef836a7e18a14fbada6ee913eed718ca8e528afe1339e0a9a2",
+      "055ff9f865b31a5590303530fa3a08f63256f8f557ec45535e65f12836ed666e",
+      "0ca7260a618476f8bce664bb9d2fc7a7fe31e4cd53c8538b9b7dd1e2b4d5b5f0",
+      "85bb7fc9d6ee7522d30aa961f2910d1dcf84750a5f9e1037b8057567a6fcde49",
+      "da07b2c24d496cab034afe9f92537b039efca26d31af693c44ba460c403cef3f",
+      "3340ccc7dc5a8e6a53ca7c65c58217054f605a3f9b470edd0c2da23da8e4628a",
+      "645fe2c3dc03bfaf6ab5fde24e4111f0f3be3d44cf6ecac0ad24c2fd71f2bafb"
+    ]
+  },
+  {
+    "os": "windows",
+    "version": "5.1",
+    "bytes": 152606363,
+    "sha256": "507030ff877ff23cebc67c58d6a5e164582f3fb760d32954514190fa87034636",
+    "title": "Ruas, oficinas e radar",
+    "notes": "Explore Sakura Bay e Nova Paulista com 11,52 km de lado, visite as lojas e pressione B para abrir o mapa. A rádio da garagem toca três faixas. Reserve 1,6 GB e extraia todo o ZIP com a pasta HD ao lado do executável.",
+    "parts": [
+      "a48e6170b7657c7272f039be539a751a17e8dd69f5903bb8e2ee5d9a864454ad",
+      "133169b3710d7970b5380b906c7282921840a6093658dfa02835f05706454895",
+      "b2e279452b9a1106645cc62664766849227a974b2e16a2addd1227b71fbf1420",
+      "26fee280bad700164c9a48dd7974cbf4db0edfb1fa25bd036cfe4574bd26a8ce",
+      "50cf01156852a0e57f2877dbbf74eb4bff789f1d01c9f7e84f2b24fa1df173f9",
+      "b610acbe2705c3b98de60cdfa1b5a1aba2220edb284692a3e83f1a9925f07e99",
+      "9bedc947d5e6ad4eac3d016a670674412a13454bb950b276d2171d643124978e",
+      "5d9e0bc44b7c35b9f8df3dc8e31f45687a562de958de994bdba3d9385aed64a4",
+      "95f91a4734f5a85d8c6e06d8f57d2f2abf6692fceddc1e772711b3cf13efe3b7",
+      "3d8fba69111549091910215be5f6e0dff394c937128903dc2ba1d6fd87553d48",
+      "0bee944289d80c41edb64c4a5fe51812c754599ce4e79851a2a2647cc0845c8b",
+      "e5dbef37a99f470259a021fd8efc57921664b594eb3e7026d25aefaf8e2ae447",
+      "d99072e43db51072ea50816c4f582514303d374c3282d543bc125c68cd3e41b2",
+      "d334d2ef293baa93445b524aac6efd3097f9002459151d6b09bde3559e18f92d",
+      "052238ed8b84a00610709fda4e0a89c5bab37933f5d12420a4a97955a888797c",
+      "4592b60f835714adfae81955e08c50604c9f04823a96abdc6d3146c11963ed51",
+      "fcf9b50e5a1c2831ba2a646e1296a2161a62653b7e840606ac60592300a7ce04",
+      "87ddcd26c60f6bab66503e5a03fa89aab359b8e0b38482700e3276eb848f7287",
+      "abe2226644582bdbc1ca6024f7e996c6c468e31c20f4dd2ec30ec7542045fb7a"
+    ]
+  },
+  {
+    "os": "android",
     "version": "5.0",
     "bytes": 76613150,
     "sha256": "08020a3387a79fe09a0eba9123ac515aced0dc10212b24bf28e71eb0ebd6d73a",

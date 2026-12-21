@@ -10,8 +10,8 @@ const cars=[
 ]
 const maps=[
  [11,'Sakura Bay','Mundo aberto · Japão','Siga as pétalas até a oficina, passe pelo metrô ou encare o desafio de velocidade.'],
- [12,'Nova Paulista','Mundo aberto · SP','Percorra avenidas de até 8,64 km, faça entregas no cais e ganhe créditos para mudar a pintura.'],
- [13,'Serra das Flores','9,58 km · Japão','Encaixe o carro nas curvas de montanha entre as cerejeiras em flor.'],
+ [12,'Nova Paulista','Mundo aberto · SP','Percorra avenidas de até 11,52 km, faça entregas no cais e ganhe créditos para mudar a pintura.'],
+ [13,'Serra das Flores','15,17 km · Japão','Encaixe o carro nas curvas de montanha entre as cerejeiras em flor.'],
  [10,'São Paulo','Área livre · SP','Explore 2,16 km de ponta a ponta entre avenidas, ladeiras e o metrô elevado.'],
  [3,'Pátio 04','Treino livre · Santos, SP','Treine o slalom e conecte os círculos de drift em um pátio de 600 × 600 m.'],
  [4,'Costa Verde','10,2 km · RJ','Alterne entre túneis, mata e curvas de frente para o mar.'],
@@ -143,7 +143,7 @@ document.addEventListener('visibilitychange',()=>{mix();restart()})
 $('#watch').onclick=()=>{film.showModal();mix();movie.play().catch(()=>{})}
 $('#close').onclick=()=>film.close();film.addEventListener('click',e=>{if(e.target===film)film.close()})
 film.onclose=()=>{movie.pause();mix()}
-const platform={windows:['Windows','Windows 10 ou 11 de 64 bits com WebView2 e WebGL 2. Extraia tudo e mantenha a pasta HD ao lado do jogo. Reserve 1,4 GB.','win','ZIP','windows'],android:['Android','Android 8 ou superior com WebGL 2. Instale o APK e use o modo Massinha em celulares mais leves.','android','APK','android-app']}
+const platform={windows:['Windows','Windows 10 ou 11 de 64 bits com WebView2 e WebGL 2. Extraia tudo e mantenha a pasta HD ao lado do jogo. Reserve 1,6 GB.','win','ZIP','windows'],android:['Android','Android 8 ou superior com WebGL 2. Instale o APK e use o modo Massinha em celulares mais leves.','android','APK','android-app']}
 // O navegador também aceita lançamentos públicos estáveis do repositório original.
 const project='leeeeeel661-ops/sideways-drift-club'
 const releasesEndpoint='https://api.github.com/repositories/1505960296/releases?per_page=50'
@@ -178,7 +178,16 @@ function mergeCatalog(base,official) {
 }
 function fetchBlock(r,n,attempt) {
  const path='jogo/'+r.os+'/'+r.version+'/'+n+'.bin'
- if(!window.SDC || r.version!=='5.0')return fetch(path,{cache:attempt?'reload':'default'})
+ if(!window.SDC || r.version!=='5.0'){
+  const url=window.SDC ? new URL(path,window.SDC.base) : path
+  const controller=new AbortController()
+  const timer=setTimeout(()=>controller.abort(),90000)
+  return fetch(url,{credentials:'omit',cache:attempt?'reload':'default',signal:controller.signal})
+    .then(async resp=>{
+     if(!resp.ok)throw Error('HTTP '+resp.status)
+     return new Response(await resp.arrayBuffer())
+    }).finally(()=>clearTimeout(timer))
+ }
  // A edição 5.0 permanece hospedada no endereço original.
  return new Promise((resolve,reject)=>{
   const channel=new MessageChannel()
