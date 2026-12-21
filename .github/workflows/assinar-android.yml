@@ -1,0 +1,100 @@
+name: Sideways - Assinar Android
+on:
+  workflow_dispatch:
+    inputs:
+      versao:
+        description: "teste (confere a chave com a 5.1) ou numero como 5.2"
+        required: true
+        default: "teste"
+        type: string
+      sha256:
+        description: "SHA-256 do APK sem assinatura (vazio apenas no teste)"
+        type: string
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: sideways-android-sign
+  cancel-in-progress: false
+jobs:
+  assinar:
+    if: github.repository_id == '1505960296' && github.actor_id == '371959306' && github.ref == 'refs/heads/main' && github.ref_type == 'branch'
+    environment: sideways-android
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      VER: ${{ inputs.versao }}
+      DIGEST: ${{ inputs.sha256 }}
+    steps:
+      - name: Conferir origem e pacote
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          if [[ "$VER" == teste ]]; then
+            base="https://raw.githubusercontent.com/leeeeeel661-ops/sideways-drift-club/bc1a0811306552379b5b732d395b527d9704a313/site/jogo/android/5.1"
+            for i in {0..9}; do
+              curl --proto '=https' -fsS --retry 3 -o bloco "$base/$i.bin"
+              cat bloco >> entrada.apk
+            done
+            DIGEST=d2a9975395843a88584aeb81b2dcd0e31ea6dc7f3297d504749e2b6073b3a4d8
+          else
+            [[ "$VER" =~ ^[0-9]{1,4}\.[0-9]{1,4}(\.[0-9]{1,4})?$ && "$DIGEST" =~ ^[0-9a-fA-F]{64}$ ]]
+            tag="entrada-android-$VER"
+            [[ "$(gh release view "$tag" -R "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" == true ]]
+            gh release download "$tag" -R "$GITHUB_REPOSITORY" -p Sideways-unsigned.apk -O entrada.apk
+          fi
+          echo "$DIGEST  entrada.apk" | sha256sum -c -
+          bt="$ANDROID_HOME/build-tools/35.0.0"
+          test -x "$bt/apksigner"
+          "$bt/aapt2" dump badging entrada.apk > manifest.txt
+          python3 - <<'PY'
+          import re,os
+          s=open('manifest.txt').readline()
+          m=re.match(r"package: name='br\.mrlk\.sideways' versionCode='([0-9]+)' versionName='([0-9.]+)'",s)
+          if not m: raise SystemExit('Pacote inesperado')
+          code,name=m.groups()
+          v=os.environ['VER']
+          def sem(x):
+              a=list(map(int,x.split('.')))
+              return tuple(a+[0]*(3-len(a)))
+          if v=='teste':
+              if (code,name)!=('510','5.1.0'): raise SystemExit('Versao de teste invalida')
+          elif int(code)<=510 or sem(v)<=(5,1,0) or sem(name)!=sem(v):
+              raise SystemExit('Verifique a versao e o versionCode')
+          print('br.mrlk.sideways',code,name)
+          PY
+          "$bt/zipalign" -c 4 entrada.apk
+      - name: Assinar e conferir certificado
+        shell: bash
+        env:
+          P12: ${{ secrets.SDC_ANDROID_P12 }}
+          KS_PASSWORD: ${{ secrets.SDC_ANDROID_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          cd "$RUNNER_TEMP"
+          test -n "$P12" && test -n "$KS_PASSWORD" || exit 1
+          trap 'rm -f signing.p12' EXIT
+          printf '%s' "$P12" | base64 -d > signing.p12
+          unset P12
+          bt="$ANDROID_HOME/build-tools/35.0.0"
+          out="Sideways-$VER-Android.apk"
+          "$bt/apksigner" sign --ks signing.p12 --ks-type PKCS12 --ks-key-alias drift --ks-pass env:KS_PASSWORD --v4-signing-enabled false --out "$out" entrada.apk
+          unset KS_PASSWORD
+          "$bt/apksigner" verify --verbose --print-certs "$out" > verify.txt
+          grep -Fx 'Signer #1 certificate SHA-256 digest: b7c1ae3b65ea0fa3710a394bac0aa08a4c1e056b70cb83d50b62b48b367ac6ee' verify.txt
+          grep -Fx 'Number of signers: 1' verify.txt
+          sha256sum "$out" >> "$GITHUB_STEP_SUMMARY"
+          echo 'APK verificado com a chave original do Sideways 5.1.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Entregar apenas o APK assinado
+        if: inputs.versao != 'teste'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Sideways-${{ inputs.versao }}-Android
+          path: ${{ runner.temp }}/Sideways-${{ inputs.versao }}-Android.apk
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
